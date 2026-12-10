@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fino Office — One-Handed Trackpad Office Apps for iPhone</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(30, 41, 59, 0.72);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #134e4a 0%, #0f172a 48%, #020617 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 64px 20px 80px; }
+    .hero { text-align: center; margin-bottom: 52px; }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(20, 184, 166, 0.16);
+      color: #5eead4;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lead { color: var(--muted); font-size: 1.08rem; max-width: 680px; margin: 0 auto 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 48px; }
+    .app {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      backdrop-filter: blur(12px);
+    }
+    .dot {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.95rem; color: #fff; margin-bottom: 14px;
+    }
+    .sheet { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+    .slide { background: linear-gradient(135deg, #b45309, #f59e0b); }
+    .doc   { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+    .pdf   { background: linear-gradient(135deg, #991b1b, #ef4444); }
+    .app h2 { margin: 0 0 6px; font-size: 1.2rem; }
+    .app p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .status { display: inline-block; margin-top: 12px; font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #cbd5e1; }
+    .links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn { text-decoration: none; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 0.95rem; }
+    .primary { background: #14b8a6; color: #042f2e; }
+    .secondary { background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid var(--border); }
+    footer { text-align: center; margin-top: 56px; color: var(--muted); font-size: 0.85rem; }
+    footer a { color: #5eead4; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="badge">One-Time Purchase • No Subscription • 10 Languages</div>
+      <h1>Fino Office</h1>
+      <p class="lead">
+        Desktop-grade mobile productivity with a precision virtual trackpad and 100% bottom-reach controls.
+        Built for iPhone &amp; iPad with Google Workspace integration.<br>
+        PCのオフィス作業を、仮想トラックパッド＆親指ゾーンUIでスマホ完結。全アプリ買い切り。
+      </p>
+      <div class="links">
+        <a class="btn primary" href="./support.html">Support / サポート</a>
+        <a class="btn secondary" href="./privacy-policy.html">Privacy Policy / プライバシーポリシー</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="app">
+        <div class="dot sheet">FX</div>
+        <h2>FinoSheet</h2>
+        <p>One-handed trackpad spreadsheets with formulas, .xlsx/.csv, and Google Sheets sync.<br>片手トラックパッド表計算</p>
+        <span class="status">Launching First</span>
+      </div>
+      <div class="app">
+        <div class="dot slide">SL</div>
+        <h2>FinoSlide</h2>
+        <p>Precision pointer placement, multi-select alignment, .pptx &amp; Google Slides sync.<br>精密ポインタ配置スライド</p>
+        <span class="status">In Development</span>
+      </div>
+      <div class="app">
+        <div class="dot pdf">PDF</div>
+        <h2>FinoPDF</h2>
+        <p>Exact text placement on forms, clean annotations, signatures, merge &amp; split with Drive sync.<br>指で隠れないPDF精密編集</p>
+        <span class="status">In Development</span>
+      </div>
+      <div class="app">
+        <div class="dot doc">DC</div>
+        <h2>FinoDoc</h2>
+        <p>Pixel-accurate cursor selection, outline editing, .docx &amp; Google Docs sync.<br>精密カーソル・校正文書</p>
+        <span class="status">Planned</span>
+      </div>
+    </section>
+
+    <footer>
+      Contact: <a href="mailto:taiga.kato@tandw-llc.com">taiga.kato@tandw-llc.com</a> &nbsp;|&nbsp;
+      <a href="./privacy-policy.html">Privacy Policy</a> &nbsp;|&nbsp;
+      <a href="./support.html">Support</a>
+    </footer>
+  </div>
+</body>
+</html>

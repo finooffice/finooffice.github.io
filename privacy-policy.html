@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fino Office — Privacy Policy / プライバシーポリシー</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #0d9488; --border: #e2e8f0; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    .wrap { max-width: 780px; margin: 40px auto; padding: 0 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 36px 32px; box-shadow: 0 8px 30px rgba(15,23,42,.05); }
+    h1 { font-size: 1.75rem; margin: 0 0 8px; }
+    h2 { font-size: 1.12rem; margin: 28px 0 10px; color: var(--accent); }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 24px; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 36px 0; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Fino Office プライバシーポリシー</h1>
+      <div class="meta">対象アプリ：FinoSheet / FinoSlide / FinoDoc / FinoPDF ・ 最終更新日：2026年12月10日</div>
+
+      <p>Fino Office シリーズの各アプリ（FinoSheet・FinoSlide・FinoDoc・FinoPDF、以下総称して「本アプリ群」）は、ユーザーのプライバシーを最大限に尊重し、必要最小限のデータのみを取り扱います。</p>
+
+      <h2>1. 収集・保存するデータ</h2>
+      <ul>
+        <li><strong>ローカルファイルデータ</strong>：ユーザーが本アプリ群で作成・編集した表計算・スライド・文書・PDFデータは、すべてユーザーの端末内（ローカルストレージ）にのみ保存され、開発者の外部サーバーへ送信されることはありません。</li>
+        <li><strong>Google アカウント連携データ（任意機能）</strong>：ユーザーが明示的に Google 連携機能を有効にした場合に限り、Google OAuth 2.0（PKCE）を用いて認証トークン（iOS Keychain に暗号化保存）および識別用メールアドレスを取得します。</li>
+        <li><strong>広告・トラッキング SDK なし</strong>：本アプリ群はサードパーティ製の広告 SDK、解析ツール、トラッキング SDK を一切含みません。</li>
+      </ul>
+
+      <h2>2. Google API データの取り扱い（Limited Use 準拠）</h2>
+      <p>本アプリ群が Google API から取得した情報の利用および他のアプリへの転送は、限定使用（Limited Use）の要件を含む <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a> を遵守します。</p>
+      <ul>
+        <li>各アプリが要求するスコープは必要最小限の <code>drive.file</code> および該当ファイル種別の API（FinoSheet: <code>spreadsheets</code>、FinoSlide: <code>presentations</code>、FinoDoc: <code>documents</code>、FinoPDF: <code>drive.file</code> のみ）＋ <code>userinfo.email</code> に限定し、Google Drive 全体の読み取り権限は要求しません。</li>
+        <li>取得したファイルデータは、アプリ上での閲覧・編集・保存のみに使用し、第三者への提供・広告利用・AI モデルの学習への利用は一切行いません。</li>
+        <li>ユーザーはアプリ内の「ログアウト」操作により、いつでも端末内の認証トークンを削除できます。</li>
+      </ul>
+
+      <h2>3. アプリ内課金</h2>
+      <p>各アプリの Pro 機能（買い切り）の購入および復元は Apple の App Store（StoreKit）を通じて処理されます。決済情報は開発者には共有されません。</p>
+
+      <h2>4. お問い合わせ</h2>
+      <p>プライバシー・サポート窓口：<a href="mailto:taiga.kato@tandw-llc.com">taiga.kato@tandw-llc.com</a>（<a href="./support.html">サポートページ</a> / <a href="./index.html">トップ</a>）</p>
+
+      <hr>
+
+      <h1>Fino Office Privacy Policy (English)</h1>
+      <div class="meta">Applies to: FinoSheet, FinoSlide, FinoDoc, FinoPDF • Last updated: December 10, 2026</div>
+
+      <p>Fino Office apps (FinoSheet, FinoSlide, FinoDoc, and FinoPDF) respect your privacy. All local documents are stored strictly on your device and are never uploaded to developer servers. Our apps include zero third-party advertising or analytics tracking SDKs.</p>
+
+      <h2>Google API Services User Data Policy (Limited Use Disclosure)</h2>
+      <p>Use and transfer to any other app of information received from Google APIs by any Fino Office app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+      <ul>
+        <li>Each app requests only minimal scopes: <code>drive.file</code> and <code>userinfo.email</code>, plus the single format-specific API where needed (<code>spreadsheets</code> for FinoSheet, <code>presentations</code> for FinoSlide, <code>documents</code> for FinoDoc; FinoPDF uses <code>drive.file</code> only).</li>
+        <li>OAuth tokens are stored exclusively in your device's encrypted iOS Keychain and deleted immediately when you sign out.</li>
+        <li>Your file contents are never sold, shared with third parties, used for advertising, or used to train AI/ML models.</li>
+      </ul>
+
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:taiga.kato@tandw-llc.com">taiga.kato@tandw-llc.com</a> | <a href="./support.html">Support</a> | <a href="./index.html">Home</a></p>
+    </div>
+  </div>
+</body>
+</html>
