@@ -1,12 +1,22 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fino Office — Support / サポート</title>
+  <title>Fino Office — Support</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get('lang');
+      var saved = null;
+      try { saved = localStorage.getItem('fino_lang'); } catch (e) {}
+      var lang = (q === 'ja' || q === 'en') ? q : (saved === 'ja' || saved === 'en') ? saved : ((navigator.language || '').toLowerCase().indexOf('ja') === 0 ? 'ja' : 'en');
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+    })();
+  </script>
   <style>
     :root {
       --paper: #f7f8f6;
@@ -15,6 +25,7 @@
       --ink-secondary: #374151;
       --ink-muted: #4b5563;
       --rule: #d1d9d6;
+      --rule-strong: #9ca9a4;
       --teal: #0f766e;
       --teal-dark: #0b5c56;
       --amber: #9a3412;
@@ -33,11 +44,14 @@
       line-height: 1.75;
       -webkit-font-smoothing: antialiased;
     }
+    html[data-lang="en"] [data-i18n="ja"] { display: none !important; }
+    html[data-lang="ja"] [data-i18n="en"] { display: none !important; }
+    html[data-lang="ja"] h1 { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", var(--font-sans); font-weight: 700; }
     a { color: var(--teal-dark); text-underline-offset: 4px; }
-    a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
     .container { max-width: 820px; margin: 0 auto; padding: 0 24px; }
     .topbar { border-bottom: 1px solid var(--rule); background: var(--paper); }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 700; font-size: 16px; }
     .brand-marks { display: inline-flex; gap: 4px; }
     .brand-marks span { width: 8px; height: 8px; border-radius: 2px; display: block; }
@@ -45,28 +59,26 @@
     .bg-amber { background: var(--amber); }
     .bg-red { background: var(--red); }
     .bg-blue { background: var(--blue); }
+    .nav-wrap { display: flex; align-items: center; gap: 20px; }
     .topnav { display: flex; gap: 20px; font-size: 14px; font-weight: 500; }
     .topnav a { text-decoration: none; color: var(--ink-secondary); }
     .topnav a:hover { color: var(--ink); }
+    .lang-switch { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 6px; overflow: hidden; background: var(--surface); }
+    .lang-switch button { appearance: none; border: 0; background: transparent; color: var(--ink-muted); font: inherit; font-size: 12px; font-weight: 600; padding: 5px 10px; cursor: pointer; }
+    .lang-switch button[aria-pressed="true"] { background: var(--ink); color: #ffffff; }
     main { padding: 48px 0 64px; }
-    .doc {
-      background: var(--surface);
-      border: 1px solid var(--rule);
-      border-radius: 12px;
-      padding: 40px 36px;
-    }
+    .doc { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; padding: 40px 36px; }
     h1 { font-family: var(--font-display); font-size: clamp(1.65rem, 3.2vw, 2.1rem); font-weight: 600; margin: 0 0 8px; line-height: 1.25; }
     h2 { font-size: 1.1rem; font-weight: 700; margin: 30px 0 12px; color: var(--teal-dark); }
     .meta { color: var(--ink-muted); font-size: 0.9rem; margin-bottom: 24px; }
     ul { padding-left: 1.25rem; margin: 0; }
-    li { margin-bottom: 12px; color: var(--ink-secondary); }
+    li { margin-bottom: 14px; color: var(--ink-secondary); }
     li strong { color: var(--ink); }
     p { color: var(--ink-secondary); margin: 0 0 14px; }
-    hr { border: none; border-top: 1px solid var(--rule); margin: 36px 0; }
     footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; font-size: 14px; color: var(--ink-muted); }
     .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    @media (max-width: 600px) { .doc { padding: 28px 20px; } }
+    @media (max-width: 600px) { .doc { padding: 28px 20px; } .topnav { display: none; } }
   </style>
 </head>
 <body>
@@ -78,53 +90,77 @@
         </span>
         Fino Office
       </a>
-      <nav class="topnav" aria-label="Primary">
-        <a href="./index.html">Home</a>
-        <a href="./support.html">Support</a>
-        <a href="./privacy-policy.html">Privacy</a>
-      </nav>
+      <div class="nav-wrap">
+        <nav class="topnav" aria-label="Primary">
+          <a href="./index.html"><span data-i18n="en">Home</span><span data-i18n="ja">トップ</span></a>
+          <a href="./support.html"><span data-i18n="en">Support</span><span data-i18n="ja">サポート</span></a>
+          <a href="./privacy-policy.html"><span data-i18n="en">Privacy</span><span data-i18n="ja">プライバシー</span></a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" id="btn-ja" onclick="setLang('ja')">日本語</button>
+          <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
     <div class="container">
-      <article class="doc">
+      <article class="doc" data-i18n="ja">
         <h1>Fino Office サポート</h1>
-        <div class="meta">FinoSheet / FinoSlide / FinoDoc / FinoPDF 共通サポート窓口</div>
+        <div class="meta">FinoSheet・FinoSlide・FinoDoc・FinoPDF 共通サポート窓口</div>
 
-        <h2>よくある質問（FAQ）</h2>
+        <h2>よくある質問</h2>
         <ul>
-          <li><strong>Q. Pro プランは月額課金ですか？</strong><br>いいえ、Fino Office の全アプリで 1 回のみの買い切り（¥1,500 / $9.99）を採用しています。自動更新や月額費用はありません。</li>
-          <li><strong>Q. 無料プランでどこまで使えますか？</strong><br>各アプリでローカル 2 ファイル＋クラウド連携 1 ファイルを、仮想トラックパッド操作込みでフル体験いただけます。</li>
-          <li><strong>Q. 機種変更時に Pro を復元できますか？</strong><br>同じ Apple Account でサインインし、アプリ内の「Pro アップグレード → 以前の購入を復元する」をタップしてください。</li>
-          <li><strong>Q. 仮想トラックパッドの基本操作は？</strong><br>1本指スライドでポインタ移動、1本指タップで選択、長押し→スライドでドラッグ選択やリサイズ、2本指スライドで2Dスクロール、2本指タップで右クリックメニューが開きます。</li>
+          <li><strong>Proプランは月額課金ですか？</strong><br>いいえ、Fino Officeの全アプリで1回のみの買い切り（¥1,500）を採用しています。自動更新や月額費用はありません。</li>
+          <li><strong>無料プランでどこまで使えますか？</strong><br>各アプリでローカル2ファイルとクラウド連携1ファイルを、仮想トラックパッド操作込みでそのままお試しいただけます。</li>
+          <li><strong>機種変更時にProを復元できますか？</strong><br>同じApple Accountでサインインし、アプリ内の「Proアップグレード → 以前の購入を復元する」をタップしてください。</li>
+          <li><strong>仮想トラックパッドの基本操作は？</strong><br>1本指スライドでポインタ移動、1本指タップで選択、長押しからスライドでドラッグ選択やリサイズ、2本指スライドで2Dスクロール、2本指タップで右クリックメニューが開きます。</li>
         </ul>
 
-        <h2>お問い合わせ / Contact</h2>
+        <h2>お問い合わせ</h2>
         <p>不具合報告・ご要望は <a href="mailto:taiga.kato@tandw-llc.com">taiga.kato@tandw-llc.com</a> までご連絡ください。<br>
-        <a href="./privacy-policy.html">Privacy Policy / プライバシーポリシー</a> ・ <a href="./index.html">Fino Office トップ</a></p>
+        <a href="./privacy-policy.html">プライバシーポリシー</a> ・ <a href="./index.html">トップページへ戻る</a></p>
+      </article>
 
-        <hr>
+      <article class="doc" data-i18n="en">
+        <h1>Fino Office Support</h1>
+        <div class="meta">Support for FinoSheet, FinoSlide, FinoDoc, and FinoPDF</div>
 
-        <h1>Fino Office Support (English)</h1>
+        <h2>Frequently Asked Questions</h2>
         <ul>
-          <li><strong>One-Time Pricing:</strong> Every Fino Office app (FinoSheet, FinoSlide, FinoDoc, FinoPDF) includes 2 free local files and 1 full cloud sync file. Pro ($9.99 / ¥1,500) is a one-time unlock with no subscription.</li>
+          <li><strong>One-Time Pricing:</strong> Every Fino Office app includes 2 free local files and 1 full cloud sync file. Pro ($9.99) is a one-time unlock with no subscription.</li>
           <li><strong>Restore Purchases:</strong> Open <em>Upgrade to Pro → Restore Purchases</em> while signed into the same Apple Account.</li>
-          <li><strong>Trackpad Controls:</strong> 1-finger slide moves the virtual pointer; tap to select; touch &amp; hold then slide to drag-select or resize; 2-finger slide scrolls; 2-finger tap opens the context menu; 3-finger double-tap resets zoom.</li>
-          <li><strong>Contact:</strong> <a href="mailto:taiga.kato@tandw-llc.com">taiga.kato@tandw-llc.com</a> | <a href="./privacy-policy.html">Privacy Policy</a></li>
+          <li><strong>Trackpad Controls:</strong> 1-finger slide moves the virtual pointer; tap to select; touch and hold then slide to drag-select or resize; 2-finger slide scrolls; 2-finger tap opens the context menu; 3-finger double-tap resets zoom.</li>
         </ul>
+
+        <h2>Contact</h2>
+        <p>For bug reports or feedback, email <a href="mailto:taiga.kato@tandw-llc.com">taiga.kato@tandw-llc.com</a>.<br>
+        <a href="./privacy-policy.html">Privacy Policy</a> · <a href="./index.html">Back to Home</a></p>
       </article>
     </div>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <div>&copy; 2026 <a href="https://tandw-llc.com" target="_blank" rel="noopener">T&amp;W LLC</a></div>
+      <div>&copy; 2026 <a href="https://tandw-llc.com" target="_blank" rel="noopener"><span data-i18n="en">T&amp;W LLC</span><span data-i18n="ja">T&amp;W合同会社</span></a></div>
       <div class="footer-links">
-        <a href="./index.html">Home</a>
-        <a href="./privacy-policy.html">Privacy Policy</a>
+        <a href="./index.html"><span data-i18n="en">Home</span><span data-i18n="ja">トップ</span></a>
+        <a href="./privacy-policy.html"><span data-i18n="en">Privacy Policy</span><span data-i18n="ja">プライバシーポリシー</span></a>
       </div>
     </div>
   </footer>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
+      try { localStorage.setItem('fino_lang', lang); } catch (e) {}
+      document.getElementById('btn-ja').setAttribute('aria-pressed', lang === 'ja' ? 'true' : 'false');
+      document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+      document.title = lang === 'ja' ? 'Fino Office — サポート' : 'Fino Office — Support';
+    }
+    setLang(document.documentElement.dataset.lang || 'en');
+  </script>
 </body>
 </html>
